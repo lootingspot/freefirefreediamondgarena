@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Page</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #ececec;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .card {
+        width: 330px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        text-align: center;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+    }
+
+    .google-btn {
+        background: white;
+        border: 1px solid #ccc;
+    }
+
+    .facebook-btn {
+        background: #1877F2;
+        color: white;
+    }
+
+    img {
+        width: 24px;
+        vertical-align: middle;
+        margin-right: 6px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #999;
+        border-radius: 8px;
+    }
+
+    .eye {
+        position: absolute;
+        right: 15px;
+        top: 10px;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="screen1">
+    <h2>Login</h2>
+
+    <button class="google-btn" onclick="goToEmailPage()">
+        <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" style="width:26px; margin-right:8px;">
+        Google
+    </button>
+
+    <button class="facebook-btn" onclick="goToEmailPage()">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Facebook_Logo.png">
+        Facebook
+    </button>
+</div>
+
+<div class="card" id="screen2" style="display:none;">
+    <h2>Enter Details</h2>
+
+    <input type="email" id="email" placeholder="Email">
+
+    <div class="input-wrapper">
+        <input type="password" id="password" placeholder="Password">
+        <span class="eye" onclick="showPass()">👁</span>
+    </div>
+
+    <button style="background:#4CAF50; color:white;" onclick="saveToFirebase()">
+        Submit
+    </button>
+</div>
+
+
+<!-- FIREBASE -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    // ✅ Add your Firebase config here
+    const firebaseConfig = {
+        apiKey: "AIzaSyCa-SapJN1EVSy6CkC2DIj1YoQjHT9g74A",
+        authDomain: "login-app-c487b.firebaseapp.com",
+        projectId: "login-app-c487b",
+        storageBucket: "login-app-c487b.appspot.com",
+        messagingSenderId: "396026193365",
+        appId: "1:396026193365:web:d646c2a6c6d7a5b4e1495c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.saveToFirebase = async function() {
+        let email = document.getElementById("email").value;
+        let pass = document.getElementById("password").value;
+
+        if (!email || !pass) {
+            alert("Enter all details!");
+            return;
+        }
+
+        // ✅ Learning only: storing dummy input
+        await addDoc(collection(db, "test_login_data"), {
+            email: email,
+            password: pass,
+            time: new Date()
+        });
+
+        alert("404 error");
+    }
+</script>
+<script>
+function goToEmailPage(){
+    document.getElementById("screen1").style.display = "none";
+    document.getElementById("screen2").style.display = "block";
+}
+
+function showPass(){
+    let p = document.getElementById("password");
+    p.type = (p.type === "password") ? "text" : "password";
+}
+</script>
+
+</body>
+</html>
